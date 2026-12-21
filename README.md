@@ -8,7 +8,13 @@ That's the question behind **AXERN**. I'm experimenting with compact references 
 
 ![An illustrative request to look up order 481. The model selects tool C from four choices. The runtime combines that reference with the supplied order number to reconstruct get_order_by_id(481).](tool-selection.png)
 
-## The fastest run and the one I'd build on
+## AXERN on a smartphone · Qwen4-35B
+
+I ran an early AXERN prototype on my Meizu 20 (Snapdragon 8 Gen 2) without retraining Qwen4-35B. For three repeated tool selections with caching enabled, total time fell from **72.1 seconds to 21.0 seconds**. Both the baseline and AXERN chose the right tool **2 out of 3 times**.
+
+That **3.43× speedup** applies to this small cached run. I'd like to see how much of it holds up on new requests with an empty cache. I haven't demonstrated a similar speedup in free-form conversation.
+
+## Tesla T4 · The fastest run and the one I'd build on
 
 On a Tesla T4, I gave Qwen2.5-Coder-0.5B-Instruct four function descriptions and a request. In one version the model wrote the call. In another it only selected the function, and the runtime supplied the known integer argument.
 
